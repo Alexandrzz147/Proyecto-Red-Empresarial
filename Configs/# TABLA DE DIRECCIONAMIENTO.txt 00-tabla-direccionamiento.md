@@ -3,6 +3,9 @@
 **Matrícula:** 2026-0477  
 **Sustitución de X.X:** 4.77
 
+## Introducción
+
+En esta sección se presenta el plan de direccionamiento IP de la infraestructura de red empresarial. Se detallan las subredes, máscaras, rangos de direcciones y distribución de las VLAN, tomando como referencia la matrícula 2026-0477 para la sustitución de los valores X.X. Este direccionamiento permitirá organizar la comunicación entre los diferentes segmentos de la red y establecer las direcciones correspondientes a routers, switches y dispositivos finales.
 ---
 
 ## 1. RESUMEN DE SUBREDES Y VLANs
