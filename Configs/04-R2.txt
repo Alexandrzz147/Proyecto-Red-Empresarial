@@ -1,0 +1,51 @@
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+service password-encryption
+banner motd #Nashley Alexandra Arias Ramirez 2026-0477#
+
+interface gi0/1
+no shutdown
+description Interfaz que dara espacio a las Subinterfaces de las VLAN
+exit
+
+interface gi0/1.500
+encapsulation dot1q 500
+ip address 4.77.75.35 255.255.255.224
+description Sub-interfaz de la VLAN 500
+no shutdown
+standby version 2
+standby 500 ip 4.77.75.33
+standby 500 priority 150
+standby 500 preempt
+ip helper-address 4.77.75.105
+exit
+
+interface gi0/1.300
+encapsulation dot1q 300
+ip address 4.77.64.3 255.255.248.0
+description Sub-interfaz de la VLAN 300
+no shutdown
+standby version 2
+standby 300 ip 4.77.64.1
+standby 300 priority 150
+standby 300 preempt
+ip helper-address 4.77.75.105
+exit
+
+interface gi0/1.999
+encapsulation dot1q 999 native
+exit
+
+interface gi0/1/0
+ip address 4.77.75.106 255.255.255.252
+description Conexion hacia R3-DHCP
+no shutdown
+exit
+
+ip route 4.77.75.100 255.255.255.252 4.77.75.105
+ip route 0.0.0.0 0.0.0.0 4.77.75.105
+
+end
+copy running-config startup-config
