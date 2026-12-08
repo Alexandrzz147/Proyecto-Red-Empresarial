@@ -1,0 +1,70 @@
+enable
+configure terminal
+hostname SW4
+no ip domain-lookup
+service password-encryption
+banner motd #Nashley Alexandra Arias Ramirez 2026-0477#
+
+vlan 6
+name Wifi
+exit
+
+vlan 7
+name Nativa
+exit
+
+vlan 888
+name BlackHole
+exit
+
+ip dhcp snooping
+ip dhcp snooping vlan 6,7
+no ip dhcp snooping information option
+ip arp inspection vlan 6,7
+
+interface gi0/2
+switchport mode access
+switchport access vlan 6
+switchport port-security
+switchport port-security maximum 5
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+
+interface range fa0/2-3
+switchport mode access
+switchport access vlan 6
+switchport port-security
+switchport port-security maximum 4
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+
+interface gi0/1
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 6,7
+switchport nonegotiate
+ip dhcp snooping trust
+ip arp inspection trust
+no shutdown
+exit
+
+interface range fa0/4-24
+switchport mode access
+switchport access vlan 888
+shutdown
+exit
+
+interface fa0/1
+switchport mode access
+switchport access vlan 888
+shutdown
+exit
+
+end
+copy running-config startup-config
