@@ -1,0 +1,19 @@
+enable
+configure terminal
+hostname ISP
+banner motd # Acceso no autorizado prohibido - Matricula 2026-0477 #
+
+interface g0/0/0
+ip address 209.165.200.226 255.255.255.248
+no shutdown
+exit
+
+interface g0/0
+ip address 8.8.8.1 255.255.255.0
+no shutdown
+exit
+
+ip route 4.77.64.0 255.255.240.0 209.165.200.225
+
+end
+write memory
