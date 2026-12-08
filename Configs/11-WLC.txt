@@ -1,0 +1,38 @@
+=========================================================
+DISPOSITIVO: WLC-3504 (Wireless LAN Controller)
+ESTUDIANTE: Nashley Alexandra Arias Ramirez
+MATRICULA: 2026-0477
+=========================================================
+
+1. ACCESO Y CONFIGURACION INICIAL
+
+URL DE ACCESO: https://4.77.72.10
+USUARIO: admin
+CONTRASEÑA: Cisco123
+
+RED WIFI: 4.77.72.0/23
+MASCARA: 255.255.254.0
+DIRECCION IP DEL WLC: 4.77.72.10
+GATEWAY: 4.77.72.1
+VLAN: 6
+
+2. INTERFACES, WLAN Y SEGURIDAD
+
+INTERFAZ ASIGNADA: VLAN 6
+
+WLANs:
+- Campus
+- Corporativos
+- Biblioteca
+
+SEGURIDAD:
+- Policy: WPA2
+- Encryption: AES
+- Authentication: PSK
+- CLAVE PSK: Cisco123
+
+3. ACCESS POINTS
+
+- AP-BIBLIOTECA
+- AP-LOBBY
+
