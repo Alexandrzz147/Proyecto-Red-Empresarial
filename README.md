@@ -18,7 +18,8 @@ Proyecto de diseño y configuración de una red empresarial utilizando Cisco Pac
 ## 🎥 Demostración en Video
 
 - **Parte 1:** Configuración de Switching, VLANs y Enrutamiento.
-- **Parte 2:** Configuración de servicios y seguridad de red.
+- **Parte 2:** Router DHCP, Enrutamiento y SMC1
+- **Parte 3:** Configuración de servicios y seguridad de red.
 
 ---
 
